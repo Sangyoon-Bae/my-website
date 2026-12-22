@@ -341,7 +341,8 @@
     <div class="profile-info">
       <h1>Sangyoon Bae (Stella)</h1>
       <div class="subtitle">
-        Scientific ML &middot; Physics-Informed Architectures &middot; Foundation Models for Dynamical Systems<br>
+        Generalizability &middot; Brain Foundation Models &middot; Distribution Shift &amp; OOD Robustness &middot; Identifiability<br>
+        Invariant Representation Learning &middot; Neural Decoding &amp; BCI &middot; Synthetic-Data Pretraining &middot; State-Space Models<br>
         Ph.D. Candidate &middot; Interdisciplinary Program in Artificial Intelligence<br>
         Seoul National University
       </div>
@@ -364,14 +365,22 @@
         </a>
       </div>
       <p class="bio">
-        I build <em>physics-informed foundation models for scientific systems</em> &mdash;
-        embedding the structure of the data-generating process directly into architecture and training.
-        My focus is <em>scientific time-series</em>: signals acquired indirectly and often unstructured,
-        where physics-grounded inductive biases are what turn latent structure into a learning signal.
+        I study <em>when foundation models of the brain generalize</em> &mdash; to new sessions, subjects,
+        species, scanners and sampling rates. Neural data reach a model through an acquisition process
+        (measurement physics, sampling interval, which neurons were recorded, preprocessing); models that
+        latch onto it look strong in distribution and fail out of distribution.
+      </p>
+      <p class="bio" style="margin-top:10px;">
+        I derive necessary conditions for transfer as <em>invariance and identifiability results</em> at each
+        stage of the pipeline &mdash; measurement, backbone, tokenizer, pretraining data, evaluation &mdash;
+        and build models that satisfy them: causal discovery under indirect observation, unit-consistent
+        state-space memory, identity-free neural tokens for cross-animal and calibration-free cross-patient
+        decoding, synthetic pretraining data designed from theory, and data-free ranking of OOD robustness.
+        Validated across fMRI, EEG, ECoG, calcium imaging and spiking data, with time-series and climate
+        benchmarks as side evidence; extending toward generalizable models of other scientific measurements.
       </p>
       <p class="bio" style="margin-top:10px; font-size:13px; color:var(--muted);">
         2 sole first-author papers (ICLR 2026, Communications Biology) &middot;
-        2 sole first-author papers under review &middot;
         1 co-first-author paper (ICASSP 2024) &middot;
         6+ peer-reviewed publications &middot;
         Models evaluated on datasets up to 49k+ subjects across neural, climate, and population-scale data
@@ -413,7 +422,7 @@
       </li>
       <li>
         <span class="news-date">2026</span>
-        <span><span class="badge gray">Preprint</span> <strong>INCAMA</strong> &mdash; Latent-space causal discovery from indirect neuroimaging observations released. arXiv:2602.09034.</span>
+        <span><span class="badge gray">Preprint</span> <strong>CausalMamba</strong> &mdash; Latent-space causal discovery from indirect neuroimaging observations released. arXiv:2602.09034.</span>
       </li>
       <li>
         <span class="news-date">2026</span>
@@ -633,27 +642,63 @@
     <div class="research-grid">
 
       <div class="research-card">
-        <div class="research-tag">PALM</div>
-        <h3>Physically-Anchored Latent-Timescale Mamba for Stable Representations</h3>
+        <div class="research-tag">CausalMamba</div>
+        <h3>Recovering Directed Brain Networks through the Physics of Measurement</h3>
         <ul>
-          <li>Identified memory-timescale misalignment as a backbone-level failure mode of scientific foundation models under distribution shift: proved a selective SSM identifies only the product &Delta;|A|, leaving the physical timescale of its memory unreferenced</li>
-          <li>PALM disentangles A from &Delta; through dual physical anchoring &mdash; &Delta; calibrated to acquisition units at spectrum-estimated knee frequencies, A anchored via a physical memory range (&tau; = 1/|A|) &mdash; with a coupling penalty that keeps training from undoing either anchor</li>
-          <li>HCP fMRI: 11% higher representation similarity (CKA) than Mamba2 under temporal-context truncation; strongest low-resource accuracy at 1% supervision</li>
-          <li>Weather-5K: lowest error on every variable and horizon at geographically isolated stations never seen in training (15.2% below best baseline), outperforming zero-shot forecasting foundation models</li>
+          <li>Showed directed brain networks can be recovered from fMRI and EEG only through the physics of measurement: invert the forward operator (HRF, leadfield) to neural units, then discover continuous-delay directed structure with a selective state-space model</li>
+          <li>Proved identifiability when the inversion is recoverable, an error bound that propagates the inversion error, and that recoverability is set by the conditioning of the forward operator &mdash; computable as the effective rank of the inverted sources</li>
+          <li>Biophysical simulations with ground truth: AUROC 0.83 on EEG and fMRI where observation-space methods stay at chance; fMRI F1 2.2&times; that of rDCM at ~1,000&times; lower cost</li>
+          <li>Zero-shot on HCP motor-task fMRI (n = 1,079), recovers the visuo-motor pathway (F1 0.27 vs. 0.12); directed connectomes identify individuals better than functional connectivity</li>
         </ul>
-        <div class="research-metric">+11% CKA vs. Mamba2 &middot; 15.2% below best baseline on Weather-5K &middot; 1% labeled data (arXiv:2605.16351)</div>
+        <div class="research-metric">AUROC 0.83 on EEG &amp; fMRI &middot; F1 2.2&times; rDCM at ~1,000&times; lower cost &middot; zero-shot at n=1,079 (arXiv:2602.09034)</div>
       </div>
 
       <div class="research-card">
-        <div class="research-tag">TWS</div>
-        <h3>Semantic Tokenization for Session-Transferable Neural Decoding</h3>
+        <div class="research-tag">PALM</div>
+        <h3>Unit-Consistent Memory for Selective State-Space Models under Changes of the Sampling Interval</h3>
         <ul>
-          <li>Identified why neural foundation models fail on unseen sessions: per-neuron and per-session tokens form a session-specific vocabulary that collapses when the recorded neurons change</li>
-          <li>TWS segments each trial at behavioral events into states of the shared low-dimensional population manifold and tokenizes their geometry with no neuron or session embedding, yielding one token space shared by every session</li>
-          <li>On 53 held-out IBL Brain-wide Map sessions, decodes movement where a per-neuron foundation model pretrained on those very sessions decodes at chance</li>
-          <li>Frozen after mouse-only training, transfers to macaques and Utah arrays with only a linear probe (reach-direction MCC 0.23 vs. 0.01 from event time alone)</li>
+          <li>Showed that giving a selective SSM its sampling interval in seconds silently erases its memory unless the state matrix carries the inverse unit: the data identify only &Delta;|A|, the default A assumes a unitless step, and the gradients that could restore the memory vanish with it &mdash; while accuracy on unchanged inputs stays normal</li>
+          <li>Proved the split between &Delta; and A becomes binding once training mixes sampling intervals; PALM sets &Delta; to the interval times a dimensionless selection gate and anchors A in inverse seconds</li>
+          <li>Stays within 0.004 of the optimal error from 0.01 s to 3,600 s sampling on a process with known timescales</li>
+          <li>At held-out weather stations, anchored models degrade about half as much under 3-h resampling (12.4% vs. 22.6%); at ABIDE sites scanned at another TR, 3.6% lower error &mdash; and telling the model the new TR helps only anchored models</li>
         </ul>
-        <div class="research-metric">53 held-out IBL sessions &middot; cross-species transfer (mouse &rarr; macaque) &middot; MCC 0.23 vs. 0.01 (arXiv:2610.03001)</div>
+        <div class="research-metric">Within 0.004 of optimal across 0.01&ndash;3,600 s &middot; 12.4% vs. 22.6% under resampling &middot; 3.6% lower error across TRs (arXiv:2605.16351)</div>
+      </div>
+
+      <div class="research-card">
+        <div class="research-tag">TWS / OSOT</div>
+        <h3>Transferable Neural Tokenization for Cross-Animal Decoding</h3>
+        <ul>
+          <li>Proved that when no neurons are shared across animals the Bayes-optimal decoder is permutation invariant, and that a token mixing two neural states loses class separation that no number of labels can recover</li>
+          <li>OSOT (One State One Token) segments each trial into neural states without labels and encodes each state into tokens free of neuron and session identity</li>
+          <li>Decodes held-out mice with no calibration at 2.6&times; the MCC of the best baseline, from only 4&ndash;18 neurons per mouse</li>
+          <li>Pretrained on synthetic data alone and frozen, transfers to macaque motor cortex at 1.4&times; the best baseline with a linear probe; removing the state segmentation removes 47% of the cross-species gain</li>
+        </ul>
+        <div class="research-metric">2.6&times; MCC on held-out mice, no calibration &middot; 1.4&times; on macaque motor cortex &middot; 4&ndash;18 neurons per mouse (arXiv:2610.03001)</div>
+      </div>
+
+      <div class="research-card">
+        <div class="research-tag">TransferForge</div>
+        <h3>Which Synthetic-Data Properties Transfer: Synthesize What the Model Must Learn and Can See</h3>
+        <ul>
+          <li>Proposed the Visibility Principle: a property of a pretraining corpus can change transfer only if it survives the model&rsquo;s input transform and changes what training responds to &mdash; the statistic the objective reads, or the scale of the inputs</li>
+          <li>Proved that under masked reconstruction the corpus acts only through the second moment of the windows, with an energy-weighted effective corpus size</li>
+          <li>A training-free statistic ranks the measured change in transfer across 48 cells (Spearman 0.74), and every manipulation the filters stop was inert</li>
+          <li>Pretrained on synthetic data alone, models transfer to UCR time series, calcium imaging and, as frozen backbones, to velocity decoding from macaque spikes (R&sup2; 0.62 vs. 0.51)</li>
+        </ul>
+        <div class="research-metric">Spearman 0.74 across 48 cells, training-free &middot; synthetic-only pretraining &middot; R&sup2; 0.62 vs. 0.51 on macaque spikes (arXiv:2611.04106)</div>
+      </div>
+
+      <div class="research-card">
+        <div class="research-tag">OOD</div>
+        <h3>When Can OOD Robustness Be Ranked Without Data?</h3>
+        <ul>
+          <li>Showed in pre-registered tests that source-only statistics (weight spectra, class collapse) cannot rank out-of-distribution robustness</li>
+          <li>One interpretable assumption &mdash; that the shift acts on a nuisance property of the input &mdash; makes robustness rankable from a model&rsquo;s invariance to that property on synthetic inputs, with no real data</li>
+          <li>Data-free probes replicate on unseen models (122 and 178 ImageNet classifiers, with a double dissociation between corruptions and natural shifts) and rank fMRI classifiers across datasets (Spearman 0.80, pre-registered)</li>
+          <li>Found that fMRI foundation models reach in-distribution AUC 0.91&ndash;0.97 through a pipeline-specific static signal level, and fall to chance out of distribution</li>
+        </ul>
+        <div class="research-metric">Spearman 0.80 ranking fMRI classifiers with no real data &middot; 300 ImageNet classifiers &middot; pre-registered (arXiv:2610.09709)</div>
       </div>
 
       <div class="research-card">
@@ -665,17 +710,6 @@
           <li>Unlocks monotonic scaling and 1.98&times; data efficiency; validated on 200k+ calcium imaging recordings</li>
         </ul>
         <div class="research-metric">SSIM +13% &middot; 1.98&times; data efficiency &middot; 200k+ sensor recordings &middot; 4&times;V100</div>
-      </div>
-
-      <div class="research-card">
-        <div class="research-tag">INCAMA</div>
-        <h3>Physics-Aware Causal Discovery from Indirect Measurements</h3>
-        <ul>
-          <li>Recasts causal discovery from indirect neuroimaging as a conditional identifiability problem: physics-aware inversion (HRF deconvolution, EEG source localization) coupled with delay-aware Mamba-based latent causal discovery</li>
-          <li>Proved identifiability reduction with inversion-error propagation bound</li>
-          <li>2&ndash;3&times; F1 improvement over baselines on TVB simulations; zero-shot transfer to HCP motor-task fMRI recovers canonical visuo-motor pathways with 4&times; higher recall</li>
-        </ul>
-        <div class="research-metric">&gt;3&times; improvement vs. DL baselines &middot; zero-shot transfer (arXiv:2602.09034)</div>
       </div>
 
       <div class="research-card">
@@ -737,7 +771,7 @@
         <div class="exp-detail">
           <h3>Institut de Neurosciences des Syst&egrave;mes, Aix-Marseille Universit&eacute;</h3>
           <div class="role">Visiting Researcher &middot; Biophysical Simulator-Based Modeling<br>Advised by Prof. Viktor Jirsa</div>
-          <div class="role" style="margin-top:6px;">Adapted The Virtual Brain (TVB) biophysical simulation framework; experience with simulator-based forward models directly seeded the inverse-problem formulation of the INCAMA project.</div>
+          <div class="role" style="margin-top:6px;">Adapted The Virtual Brain (TVB) biophysical simulation framework; experience with simulator-based forward models directly seeded the inverse-problem formulation of the CausalMamba project.</div>
         </div>
       </div>
 
@@ -867,7 +901,7 @@
   <div class="container">
     Sangyoon Bae (Stella) &nbsp;&middot;&nbsp;
     <a href="mailto:stella.sangyoon.bae@gmail.com">stella.sangyoon.bae@gmail.com</a>
-    &nbsp;&middot;&nbsp; Last updated November 2026
+    &nbsp;&middot;&nbsp; Last updated December 2026
   </div>
 </footer>
 
